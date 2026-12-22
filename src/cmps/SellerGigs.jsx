@@ -39,6 +39,24 @@ export function SellerGigs() {
     setFilteredGigs(gigToSet)
   }
 
+  function getCount(filter) {
+    var gigToSet
+
+    filter === 'active'
+      ? (gigToSet = gigs.filter(
+          (gig) =>
+            gig.owner?._id === loggedInUser?._id && gig.status === 'active'
+        ).length)
+      : (gigToSet = gigs.filter(
+          (gig) =>
+            gig.owner?._id === loggedInUser?._id && gig.status === 'paused'
+        ).length)
+
+    return gigToSet
+  }
+
+
+
   function updateGigStatus(gig) {
     if (gig.status === 'active') updateGig({ ...gig, status: 'paused' })
     if (gig.status === 'paused') updateGig({ ...gig, status: 'active' })
@@ -69,16 +87,16 @@ export function SellerGigs() {
       <div className="seller-btns">
         <div className="seller-btns-left">
           <button
-            className={gigFilter === 'active' ? 'black-color' : ''}
+            className={gigFilter === 'active' ? 'active' : ''}
             onClick={() => setGigFilter('active')}
           >
-            ACTIVE
+            ACTIVE <span className='filter-count'>{getCount('active')}</span>
           </button>
           <button
-            className={gigFilter === 'paused' ? 'black-color' : ''}
+            className={gigFilter === 'paused' ? 'active' : ''}
             onClick={() => setGigFilter('paused')}
           >
-            PAUSED
+            PAUSED <span className='filter-count'>{getCount('paused')}</span>
           </button>
         </div>
 

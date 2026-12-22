@@ -39,6 +39,30 @@ export function Orders() {
     setFilteredOrders(userOrders)
   }
 
+  function getCaunt(filter) {
+    var userOrders= orders.filter(
+      (order) => order.seller?.id === loggedInUser?._id,)
+
+    if (filter === 'active')
+      userOrders = userOrders.filter(
+        (order) => order.status === 'Pending' || order.status === 'Approved',
+      ).length
+    if (filter=== 'delivered')
+      userOrders = userOrders.filter((order) => order.status === 'Delivered').length
+    if (filter === 'complated')
+      userOrders = userOrders.filter((order) => order.status === 'Complated').length
+    if (filter === 'deleted')
+      userOrders = userOrders.filter((order) => order.status === 'Rejected').length
+    if (filter === 'late')
+      userOrders = userOrders.filter(
+        (order) =>
+          order.createdAt + 24 * 60 * 60 * 1000 * order.package?.deliveryTime <
+          Date.now(),
+      ).length
+    
+      return userOrders
+  }
+
   async function updateStatus(order, status) {
     try {
       const updatedOrder = {
@@ -61,34 +85,34 @@ export function Orders() {
       <div className="seller-btns">
         <div className="seller-btns-left">
           <button
-            className={orderFilter === 'active' ? 'black-color' : ''}
+            className={orderFilter === 'active' ? 'active' : ''}
             onClick={() => setOrderFilter('active')}
           >
-            ACTIVE
+            ACTIVE <span className='filter-count'>{getCaunt('active')}</span>
           </button>
           <button
-            className={orderFilter === 'late' ? 'black-color' : ''}
+            className={orderFilter === 'late' ? 'active' : ''}
             onClick={() => setOrderFilter('late')}
           >
-            LATE
+            LATE <span className='filter-count'>{getCaunt('late')}</span>
           </button>
           <button
-            className={orderFilter === 'delivered' ? 'black-color' : ''}
+            className={orderFilter === 'delivered' ? 'active' : ''}
             onClick={() => setOrderFilter('delivered')}
           >
-            DELIVERED
+            DELIVERED <span className='filter-count'>{getCaunt('delivered')}</span>
           </button>
           <button
-            className={orderFilter === 'complated' ? 'black-color' : ''}
+            className={orderFilter === 'complated' ? 'active' : ''}
             onClick={() => setOrderFilter('complated')}
           >
-            COMPLATED
+            COMPLATED <span className='filter-count'>{getCaunt('complated')}</span>
           </button>
           <button
-            className={orderFilter === 'deleted' ? 'black-color' : ''}
+            className={orderFilter === 'deleted' ? 'active' : ''}
             onClick={() => setOrderFilter('deleted')}
           >
-            CANCELED
+            CANCELED <span className='filter-count'>{getCaunt('deleted')}</span>
           </button>
         </div>
       </div>
