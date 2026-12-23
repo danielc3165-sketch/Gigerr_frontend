@@ -3,6 +3,7 @@ import { useState } from "react"
 export function Carousel({gig}){
     
     const [currentIndex, setCurrentIndex] = useState(0)
+    const [likedGigs, setLikedGigs] = useState([])
 
     const imgs = [
         gig.imgUrls[0], 
@@ -22,6 +23,14 @@ export function Carousel({gig}){
         )
     }
 
+    function onToggleLike(gigId) {
+    setLikedGigs(prev =>
+        prev.includes(gigId)
+            ? prev.filter(id => id !== gigId)
+            : [...prev, gigId]
+    )
+}
+
     return(
         <section className="carousel">
 
@@ -34,7 +43,11 @@ export function Carousel({gig}){
                         transform: `translateX(-${currentIndex * 100}%)`
                     }}
                 >   
-                <img className="like" src="/icons/heart-empty.png" />
+                <img 
+                className="like" 
+                src={`/icons/heart-${likedGigs.includes(gig._id) ? 'full' : 'empty'}.png`} 
+                onClick={() => onToggleLike(gig._id)}
+                />
                     {imgs.map((img, idx) => (
                         <img style={{maxHeight:'250px'}} key={idx} className="gig-img" src={img} alt=""/>
                     ))}
