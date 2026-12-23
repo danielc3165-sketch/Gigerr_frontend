@@ -4,6 +4,7 @@ import { NavLink } from 'react-router-dom'
 
 import { loadGigs, updateGig, removeGig } from '../store/actions/gig.actions'
 import { showSuccessMsg, showErrorMsg } from '../services/event-bus.service'
+import { getRandomIntInclusive } from '../services/util.service'
 
 export function SellerGigs() {
   const gigs = useSelector((storeState) => storeState.gigModule.gigs)
@@ -123,12 +124,12 @@ export function SellerGigs() {
                 <img className="seller-gig-img" src={gig.imgUrls[0]} alt="" />
                 <p>{gig.title}</p>
               </div>
-              <p>0</p>
-              <p>0</p>
-              <p>0</p>
+              <p>{getRandomIntInclusive(1,100)}</p>
+              <p>{getRandomIntInclusive(1,100)}</p>
+              <p>{getRandomIntInclusive(1,50)}</p>
 
               <div className="seller-list-last-cell">
-                <p>0%</p>
+                <p>{getRandomIntInclusive(1,100)}%</p>
                 <div style={{ position: 'relative' }}>
                   <button
                     className="seller-delete-button"

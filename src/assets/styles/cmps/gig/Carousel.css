@@ -16,13 +16,12 @@
 }
 
 .like {
-    display: none;
     position: absolute;
-    top: 1.5em;
-    right: 1.5em;
+    top: 1rem;
+    right: 1.3rem;
 
-    width: 30px;
-    height: 30px;
+    width: 32px;
+    height: 32px;
 
     z-index: 7;
 
@@ -35,7 +34,7 @@
     object-fit: cover;
 }
 
-.carousel>button {
+.carousel > button {
     position: absolute;
     display: none;
     align-items: center;
