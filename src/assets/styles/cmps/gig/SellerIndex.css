@@ -6,10 +6,15 @@
 }
 
 .seller-gigs-container {
-    padding: 24px 20px;
     width: 100%;
-    margin: 0 auto;
+    max-width: 1304px;
+    margin-inline: auto;
+    padding: 24px;
     background-color: var(--clr-seller-background);
+
+    @media (max-width: 599px) {
+        padding: 16px 12px;
+    }
 }
 
 .seller-title {

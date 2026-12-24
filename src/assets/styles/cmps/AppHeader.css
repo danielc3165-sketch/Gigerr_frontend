@@ -1,6 +1,6 @@
 .app-header {
     display: grid;
-    grid-template-columns: var(--gutter) minmax(0, 1400px) var(--gutter);
+    grid-template-columns: var(--gutter) minmax(0, 1500px) var(--gutter);
     height: 86px;
 
     @media (max-width: 599px) {

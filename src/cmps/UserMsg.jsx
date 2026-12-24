@@ -1,14 +1,12 @@
-import { eventBus, showSuccessMsg } from '../services/event-bus.service'
 import { useState, useEffect, useRef } from 'react'
-// import {
-//   socketService,
-//   SOCKET_EVENT_REVIEW_ABOUT_YOU,
-// } from '../services/socket.service'
+import { eventBus, showSuccessMsg } from '../services/event-bus.service'
+
 
 export function UserMsg() {
   const [msg, setMsg] = useState(null)
   const timeoutIdRef = useRef()
   const dialogRef = useRef()
+
 
   useEffect(() => {
     const unsubscribe = eventBus.on('show-msg', (msg) => {
@@ -25,6 +23,7 @@ export function UserMsg() {
       timeoutIdRef.current = setTimeout(closeMsg, 1500)
     })
 
+    
     // socketService.on(SOCKET_EVENT_REVIEW_ABOUT_YOU, (review) => {
     //   showSuccessMsg(`New review about me ${review.txt}`)
     // })

@@ -5,6 +5,7 @@ import {
   UPDATE_ORDER,
 } from '../reducers/order.reducer.js'
 import { orderService } from '../../services/order'
+import { socketService } from '../../services/socket.service.js'
 
 export async function loadOrders() {
   try {
@@ -19,6 +20,8 @@ export async function loadOrders() {
 export async function addOrder(order) {
   try {
     const savedOrder = await orderService.add(order)
+    socketService.setup()
+    socketService.emit('new-order', savedOrder)
     store.dispatch(getCmdAddOrder(savedOrder))
     return savedOrder
   } catch (err) {

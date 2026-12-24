@@ -20,7 +20,7 @@ export function GigList({
   }
 
   return (
-    <section style={{ padding: '2rem' }}>
+    <section className='gig-list-container'>
       <h1>{filterBy.tag}</h1>
 
       <FilterByCategory filterBy={filterBy} setFilterBy={setFilterBy} />

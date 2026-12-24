@@ -14,17 +14,15 @@ import { showSuccessMsg, showErrorMsg } from '../services/event-bus.service'
 
 import { GigList } from '../cmps/GigList'
 import { Categories } from '../cmps/Categories'
-import { UserPreviewGigs } from '../cmps/UserPreviewGigs'
-import { storageService } from '../services/async-storage.service'
+
+import { socketService } from '../services/socket.service'
+
 
 export function GigIndex() {
   const gigs = useSelector((storeState) => storeState.gigModule.gigs)
   const filterBy = useSelector((storeState) => storeState.gigModule.filterBy)
   const isLoading = useSelector((storeState) => storeState.gigModule.isLoading)
   const loggedInUser = useSelector((storeState) => storeState.userModule.user)
-
-  const popularGigs = gigs.filter((gig) => gig.likedByUsers?.length > 0)
-  const topRatedGigs = gigs.filter((gig) => gig.owner?.level === 'top rated')
 
   const [hasLoadedOnce, setHasLoadedOnce] = useState(false)
   const [params, setParams] = useSearchParams()
@@ -34,6 +32,7 @@ export function GigIndex() {
     if (txt || tag || minPrice) {
       setFilterBy({ txt, tag, minPrice })
     }
+    
   }, [])
 
   useEffect(() => {

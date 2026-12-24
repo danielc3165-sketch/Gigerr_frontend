@@ -1,3 +1,10 @@
+
+.gig-list-container{
+    width: min(1500px, calc(100% - 2 * var(--gutter)));
+    margin-inline: auto;
+    padding-block: 24px;
+}
+
 .gig-list {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));

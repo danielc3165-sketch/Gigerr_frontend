@@ -5,7 +5,7 @@
 }
 
 .categories {
-    width: min(1400px, calc(100% - 2 * var(--gutter)));
+    width: min(1500px, calc(100% - 2 * var(--gutter)));
     margin-inline: auto;
     position: relative;
     display: flex;

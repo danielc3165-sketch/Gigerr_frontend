@@ -38,5 +38,5 @@
   --radius-lg: 12px;
   --radius-xl: 24px;
 
-  --gutter: max(24px, (100% - 1400px) / 2);
+  --gutter: max(24px, (100% - 1500px) / 2);
 }

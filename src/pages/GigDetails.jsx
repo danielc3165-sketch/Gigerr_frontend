@@ -3,6 +3,7 @@ import { useParams } from 'react-router-dom'
 import { useSelector } from 'react-redux'
 
 import { showSuccessMsg, showErrorMsg } from '../services/event-bus.service'
+import { socketService } from '../services/socket.service.js'
 
 import { loadGig } from '../store/actions/gig.actions'
 import { addOrder } from '../store/actions/order.actions'

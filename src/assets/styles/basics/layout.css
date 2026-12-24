@@ -1,6 +1,6 @@
 .main-container {
     display: grid;
-    grid-template-columns: var(--gutter) minmax(0, 1400px) var(--gutter);
+    grid-template-columns: var(--gutter) minmax(0, 1600px) var(--gutter);
     grid-template-rows: auto auto 1fr auto;
     min-height: 100dvh;
     min-width: 0;
