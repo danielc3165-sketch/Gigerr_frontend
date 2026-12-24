@@ -26,11 +26,8 @@ function getDefaultFilter() {
 
 function getGigDetails() {
   return {
-    title: '',
     description: '',
     imgUrl: '',
-    price: 0,
-    tags:[],
     status:'active'
   }
 }

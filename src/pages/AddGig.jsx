@@ -14,6 +14,8 @@ export function AddGig(){
 
     const [ gigDetails,setGigDetails ] = useState(gigService.getGigDetails)
 
+    console.log('gigDetails',gigDetails)
+
     const navigate = useNavigate()
 
     function handleChange(ev) {
@@ -38,6 +40,14 @@ export function AddGig(){
 
     async function onAddGig(ev){
         ev.preventDefault()
+
+        const { title, price, tags } = gigDetails
+
+        if(!title || !price || tags[0] === ''){
+            showErrorMsg('Miss more details')
+            return
+        } 
+    
          try {
               await addGig(gigDetails)
               showSuccessMsg('Gig added')

@@ -124,12 +124,12 @@ export function SellerGigs() {
                 <img className="seller-gig-img" src={gig.imgUrls[0]} alt="" />
                 <p>{gig.title}</p>
               </div>
-              <p>{getRandomIntInclusive(1,100)}</p>
-              <p>{getRandomIntInclusive(1,100)}</p>
-              <p>{getRandomIntInclusive(1,50)}</p>
+              <p>{gig.likes}</p>
+              <p>{gig.clicks}</p>
+              <p>{gig.orders}</p>
 
               <div className="seller-list-last-cell">
-                <p>{getRandomIntInclusive(1,100)}%</p>
+                <p>{gig.cancellations}%</p>
                 <div style={{ position: 'relative' }}>
                   <button
                     className="seller-delete-button"
