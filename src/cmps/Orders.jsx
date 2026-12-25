@@ -4,6 +4,8 @@ import { useSelector } from 'react-redux'
 import { loadOrders, updateOrder } from '../store/actions/order.actions'
 import { getFutureDate } from '../services/util.service'
 
+import { removeOrder } from '../store/actions/order.actions'
+
 export function Orders() {
   const orders = useSelector((storeState) => storeState.orderModule.orders)
   const loggedInUser = useSelector((storeState) => storeState.userModule.user)
@@ -33,6 +35,7 @@ export function Orders() {
     if (orderFilter === 'late')
       userOrders = userOrders.filter(
         (order) =>
+          (order.status === 'Approved' || order.status === 'Pending') &&
           order.createdAt + 24 * 60 * 60 * 1000 * order.package?.deliveryTime <
           Date.now(),
       )
@@ -56,6 +59,7 @@ export function Orders() {
     if (filter === 'late')
       userOrders = userOrders.filter(
         (order) =>
+          (order.status === 'Approved' || order.status === 'Pending') &&
           order.createdAt + 24 * 60 * 60 * 1000 * order.package?.deliveryTime <
           Date.now(),
       ).length
@@ -182,6 +186,17 @@ export function Orders() {
                       onClick={() => updateStatus(order, 'Rejected')}
                     >
                       Reject
+                    </button>
+                  </div>
+                )}
+
+                {(order.status === 'Complated' || order.status === 'Rejected') && (
+                  <div className="order-list-btns-div">
+                    <button
+                      className="approve-btn"
+                      onClick={() => removeOrder(order._id)}
+                    >
+                      Delete
                     </button>
                   </div>
                 )}

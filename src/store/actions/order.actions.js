@@ -3,6 +3,7 @@ import {
   SET_ORDERS,
   ADD_ORDER,
   UPDATE_ORDER,
+  REMOVE_ORDER,
 } from '../reducers/order.reducer.js'
 import { orderService } from '../../services/order'
 import { socketService } from '../../services/socket.service.js'
@@ -41,6 +42,18 @@ export async function updateOrder(order) {
   }
 }
 
+export async function removeOrder(orderId) {
+  try {
+    await orderService.remove(orderId)
+    store.dispatch(getCmdRemoveOrder(orderId))
+  } catch (err) {
+    console.log('Cannot remove order', err)
+    throw err
+  }
+}
+
+
+
 // Command Creators:
 function getCmdSetOrders(orders) {
   return {
@@ -60,5 +73,12 @@ function getCmdUpdateOrder(order) {
   return {
     type: UPDATE_ORDER,
     order,
+  }
+}
+
+function getCmdRemoveOrder(orderId) {
+  return {
+    type: REMOVE_ORDER,
+    orderId,
   }
 }

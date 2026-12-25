@@ -5,6 +5,7 @@ export const orderService = {
   getById,
   update,
   add,
+  remove,
 }
 
 async function query(filterBy = {}) {
@@ -22,3 +23,8 @@ async function update(order) {
 async function add(order) {
   return httpService.post('order', order)
 }
+
+async function remove(orderId) {
+  return httpService.delete(`order/${orderId}`)
+}
+
