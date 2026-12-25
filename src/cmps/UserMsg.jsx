@@ -1,5 +1,10 @@
 import { useState, useEffect, useRef } from 'react'
+import { useDispatch } from 'react-redux'
+
+import { SET_ORDERS } from '../store/reducers/order.reducer'
+
 import { eventBus, showSuccessMsg } from '../services/event-bus.service'
+import { socketService } from '../services/socket.service'
 
 
 export function UserMsg() {
@@ -7,6 +12,7 @@ export function UserMsg() {
   const timeoutIdRef = useRef()
   const dialogRef = useRef()
 
+  const dispatch = useDispatch()
 
   useEffect(() => {
     const unsubscribe = eventBus.on('show-msg', (msg) => {
@@ -21,6 +27,10 @@ export function UserMsg() {
       }
 
       timeoutIdRef.current = setTimeout(closeMsg, 1500)
+    })
+
+    socketService.on('send-order',(orders) => {
+        dispatch({type: SET_ORDERS ,orders})
     })
 
     

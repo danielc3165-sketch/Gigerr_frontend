@@ -89,8 +89,11 @@ export function GigDetails() {
     }
 
     try {
-      await addOrder(newOrder)
+      const orderToSend = await addOrder(newOrder)
+      //console.log('O_S', orderToSend)
       showSuccessMsg('Order created successfully')
+      socketService.setup()
+      socketService.emit('send-order', orderToSend)
       onClose()
     } catch (err) {
       const errorMsg =
